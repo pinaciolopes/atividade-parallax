@@ -1,0 +1,252 @@
+@charset "UTF-8";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+body{
+    background: #0f172a;
+    overflow-x: hidden;
+}
+
+/* =========================
+   HERO PARALLAX
+========================= */
+
+section{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section::before{
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 250px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #0f172a
+    );
+
+    z-index: 10;
+}
+
+section img{
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+/* =========================
+   CAMADAS PARALLAX
+========================= */
+
+#cidade{
+    z-index: 1;
+    object-fit: cover;
+}
+
+#loja{
+    z-index: 2;
+    object-fit: cover;
+}
+
+#texto{
+    position: relative;
+
+    z-index: 3;
+
+    color: white;
+
+    font-size: 8rem;
+
+    font-weight: 700;
+
+    letter-spacing: 10px;
+
+    text-shadow:
+        0 0 10px #00bfff,
+        0 0 20px #00bfff,
+        0 0 40px #00bfff;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.texto-2{
+    position: relative;
+
+    background: #0f172a;
+
+    padding: 100px 15%;
+}
+
+.primeiro{
+    text-align: center;
+}
+
+.primeiro h2{
+    color: white;
+
+    font-size: 42px;
+
+    margin-bottom: 20px;
+}
+
+.primeiro p{
+    color: #b8c7dd;
+
+    font-size: 18px;
+
+    line-height: 30px;
+
+    max-width: 800px;
+
+    margin: auto;
+}
+
+/* =========================
+   PRODUTOS
+========================= */
+
+.container{
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 1.8rem;
+
+    margin-top: 70px;
+}
+
+.box{
+    position: relative;
+
+    height: 340px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition: .5s;
+}
+
+.box:hover{
+    transform: translateY(-10px);
+}
+
+.box img{
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.box:hover img{
+    transform: scale(1.1);
+}
+
+.box::before{
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.9),
+        rgba(0,0,0,.15)
+    );
+
+    z-index: 1;
+}
+
+.in{
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2;
+}
+
+.in p{
+    color: white;
+
+    font-size: 1.8rem;
+
+    font-weight: 700;
+
+    text-shadow: 0 0 15px rgba(0,0,0,.9);
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape{
+    margin-top: 80px;
+
+    text-align: center;
+}
+
+.rodape p{
+    color: #7f8ea3;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width: 768px){
+
+    #texto{
+        font-size: 4rem;
+        text-align: center;
+        letter-spacing: 5px;
+        padding: 0 20px;
+    }
+
+    .texto-2{
+        padding: 80px 8%;
+    }
+
+    .primeiro h2{
+        font-size: 32px;
+    }
+
+    .primeiro p{
+        font-size: 16px;
+    }
+
+    .in p{
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap">
+</head>
+
+<body>
+
+    <section>
+        <img src="assets/cidade-futurista.png" alt="Cidade Futurista" id="cidade">
+        <img src="assets/loja-futurista.png" alt="Loja Futurista" id="loja">
+
+        <h1 id="texto">TECH SHOP</h1>
+    </section>
+
+    <div class="texto-2">
+
+        <div class="primeiro">
+            <h2>Os Melhores Produtos em um Só Lugar</h2>
+
+            <p>
+                Encontre smartphones, notebooks, acessórios e muito mais.
+                Qualidade, segurança e entrega rápida para todo o Brasil.
+            </p>
+        </div>
+
+        <div class="container">
+            <div class="box box1">
+                <img src="assets/smartphone.jpeg" alt="Smartphone">
+                <div class="in">
+                    <p>Smartphones</p>
+                </div>
+            </div>
+
+            <div class="box box2">
+                <img src="assets/notebook.jpeg" alt="Notebook">
+                <div class="in">
+                    <p>Notebooks</p>
+                </div>
+            </div>
+
+            <div class="box box3">
+                <img src="assets/headset.jpeg" alt="Headset">
+                <div class="in">
+                    <p>Headsets</p>
+                </div>
+            </div>
+
+            <div class="box box4">
+                <img src="assets/smartwatches.jpeg" alt="Smartwatch">
+                <div class="in">
+                    <p>Smartwatches</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rodape">
+            <p>© 2026 Tech Shop - Projeto Parallax</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        const cidade = document.getElementById("cidade");
+        const loja = document.getElementById("loja");
+        const texto = document.getElementById("texto");
+
+        window.addEventListener("scroll", () => {
+
+            let value = window.scrollY;
+
+            cidade.style.transform = `translateY(${value * 0.2}px)`;
+            loja.style.transform = `translateY(${value * 0.4}px)`;
+            texto.style.transform = `translateY(${value * 1}px)`;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
